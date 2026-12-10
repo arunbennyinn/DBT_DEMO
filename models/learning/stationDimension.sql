@@ -6,7 +6,7 @@ START_STATIO_ID AS "STATION ID",
 START_STATION_NAME AS "STATION NAME",
 START_LAT AS "LATITUDE",
 START_LNG AS "LONGITUDE"
-FROM {{ source('demo', 'bike') }}
+FROM {{ ref('stgBike') }}
 WHERE RIDE_ID != 'ride_id'
 --limit 10
 )

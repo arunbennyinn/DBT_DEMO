@@ -10,7 +10,7 @@ DAYNAME(TRY_TO_TIMESTAMP_NTZ(STARTED_AT)) as strDayName,
 
 {{season('STARTED_AT')}} as SEASON
 
-from {{ source('demo', 'bike') }}
+from {{ ref("stgBike") }}
 where STARTED_AT != 'started_at'
 
 )

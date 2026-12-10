@@ -1,20 +1,22 @@
-WITH TRIPS as (
+with
+    trips as (
 
-select
-RIDE_ID,
-RIDEABLE_TYPE,
-DATE(TO_TIMESTAMP(STARTED_AT)) AS TRIP_DATE,
-START_STATIO_ID AS START_STATION_ID,
-END_STATION_ID,
-MEMBER_CSUAL AS MEMBER_CASUAL,
-TIMESTAMPDIFF(SECOND,TO_TIMESTAMP(STARTED_AT),TO_TIMESTAMP(ENDED_AT)) AS TRIP_DURATION_SECONDS
+        select
+            ride_id,
+            -- rideable_type,
+            date(TRY_TO_TIMESTAMP_NTZ(started_at)) as trip_date,
+            start_statio_id as start_station_id,
+            end_station_id,
+            member_csual as member_casual,
+            timestampdiff(
+                second, to_timestamp(started_at), to_timestamp(ended_at)
+            ) as trip_duration_seconds
 
-from {{ source('demo', 'bike') }}
+        from {{ ref('stgBike') }}
 
-where RIDE_ID != 'ride_id'
+        where ride_id != 'ride_id'
 
-)
+    )
 
-select
-*
-from TRIPS
+select *
+from trips
